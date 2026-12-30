@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { sendTelegramMessage } from "@/lib/telegram";
 import { getUserProfile } from "@/lib/profiles";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseAdminClient, type LooseQueryBuilder } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -82,8 +82,9 @@ export async function POST(request: Request) {
   // With the service role key the server writes the row itself (it already
   // checked who the user is); without it, fall back to the user's session.
   const feedbackInsert = process.env.SUPABASE_SERVICE_ROLE_KEY
-    ? await getSupabaseAdminClient()
-        .from("feedback_messages")
+    ? await (
+        getSupabaseAdminClient().from("feedback_messages") as unknown as LooseQueryBuilder
+      )
         .insert(feedbackRow)
         .select("id")
         .single<{ id: string }>()
