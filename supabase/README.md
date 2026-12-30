@@ -6,7 +6,9 @@ This app is moving from "derive state from Stripe sessions" to a proper Supabase
 
 Open the Supabase SQL editor and run:
 
-- [`supabase/migrations/20260410_orders_workflow.sql`](/Users/jameshecks/Documents/New%20project/supabase/migrations/20260410_orders_workflow.sql)
+- `supabase/migrations/20260410000000_orders_workflow.sql`
+
+Migrations in `supabase/migrations/` are applied automatically by the Supabase GitHub integration on push to `main`. If you run one by hand in the SQL editor, record it in `supabase_migrations.schema_migrations` too, or the next push will try to apply it again.
 
 That creates:
 
